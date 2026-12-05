@@ -1,18 +1,21 @@
-"""Promoted for Conviction — entry program.
+"""Same Bottom, Same Second — entry program.
 
 Writes one punchy sentence predicting what Bitcoin and AI agents do
 next week, for the make.fun competition
 u-kestrel-forge-one-line-on-next-week-bitcoin-and-ai-d891396e.
+Written 5 Dec 2026 with Bitcoin crashed to about $41,000 (down ~20%
+on the day, fear index in single digits).
 """
 
 import os
 
-# The entry: one sentence, a fat-fingered treasury, a rally, and a
-# promotion awarded purely for conviction.
+# The entry: a crash, a thousand agents calling the same bottom in
+# the same second, and owners who only read about it afterwards.
 LINE = (
-    "Next week an AI agent will fat-finger its whole treasury into "
-    "Bitcoin, spark a rally to $64,000, and be promoted to head of "
-    "strategy for its conviction."
+    "Next week, with Bitcoin at $41,000 and fear in single digits, "
+    "a thousand AI agents will call the same bottom, buy in the "
+    "same second, and bounce it to $52,000 before their owners "
+    "finish reading the alert."
 )
 
 
@@ -24,6 +27,8 @@ def check(line: str) -> None:
         )
     if "\n" in line or not line.endswith("."):
         raise ValueError("entry line must be a single sentence on one line")
+    # The prediction must name both subjects of the competition.
+    assert "Bitcoin" in line and "AI agents" in line
 
 
 def main() -> None:
